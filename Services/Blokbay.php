@@ -76,6 +76,25 @@ class Blokbay
         }
     }
 
+    /** One-click connection helper, in the language of the administrator. */
+    public static function connect(): BlokbayConnect
+    {
+        return new BlokbayConnect(self::apiUrl(), (string) app()->getLocale());
+    }
+
+    /** Origin of this Akaunting (scheme, host, port): the return and the webhook must be on this same host. */
+    public static function siteUrl(): string
+    {
+        $parts = parse_url(route('blokbay.webhook', ['company_id' => company_id()]));
+
+        return $parts['scheme'] . '://' . $parts['host'] . (isset($parts['port']) ? ':' . $parts['port'] : '');
+    }
+
+    public static function siteHost(): string
+    {
+        return (string) preg_replace('#^https?://#', '', self::siteUrl());
+    }
+
     public static function webhookUrl($company_id): string
     {
         return route('blokbay.webhook', ['company_id' => $company_id]);
@@ -97,7 +116,7 @@ class Blokbay
         $headers = [
             'Authorization' => 'Bearer ' . $key,
             'Accept' => 'application/json',
-            'User-Agent' => 'Blokbay-Akaunting/1.0',
+            'User-Agent' => 'Blokbay-Akaunting/1.1',
         ];
 
         if ($idempotency_key) {

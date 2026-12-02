@@ -25,10 +25,11 @@ registers the payment on the Akaunting invoice, which becomes paid.
 1. Copy the `Blokbay` folder into the `modules/` folder of Akaunting (`modules/Blokbay/module.json` must exist).
 2. Install it for your company (replace `1` with your company id):
    `php artisan module:install blokbay 1`
-3. Open **Settings > Blokbay**, enter the API URL (`https://blokbay.com`), the secret key, the webhook secret and the bank account
-   that receives the payments, then save.
-4. Copy the **Webhook URL** shown on the same page (`https://<your-akaunting>/<company_id>/blokbay/webhook`) into the webhook
-   settings of your Blokbay dashboard.
+3. Open **Settings > Blokbay** and click **Connect with Blokbay** (or enter a wallet address and your email to start without an
+   account): the secret key and the webhook are set up for you. Choose the bank account that receives the payments and save.
+4. Only if you prefer to do it by hand: in **Advanced settings** enter the API URL (`https://blokbay.com`), the secret key and the
+   webhook secret, and copy the **Webhook URL** shown on the same page (`https://<your-akaunting>/<company_id>/blokbay/webhook`)
+   into the webhook settings of your Blokbay dashboard.
 
 The installation creates the table `blokbay_invoices` and gives the admin and manager roles the permissions
 `read-blokbay-settings`, `update-blokbay-settings` and `create-blokbay-invoices`.
@@ -62,6 +63,15 @@ Webhook answers: `200` for handled, duplicate and unknown events, `401` for a wr
 - The API is called only from the server (`Authorization: Bearer sk_live_...`), never from the browser.
 - The webhook route has no session, cookies or CSRF token: it is accepted only with a valid signature of the company in the URL.
 - The payment is registered only after the invoice is read again from the API.
+
+## One-click connection (1.1.0)
+
+**Connect with Blokbay** sends the administrator to Blokbay (sign in or create the account, confirm the wallet) and back: keys and
+webhook are set up for the current company. **Start with just a wallet** creates a new Blokbay account from a wallet address and an
+email (never an existing one). A **Status** panel shows the keys, the wallet, the payment notifications and the last payment. Only
+users with the permission `update-blokbay-settings` can start or complete the connection; the start and the wallet-only form carry the
+Laravel CSRF token, the return from Blokbay is accepted only with a random one-time state kept in the session (30 minutes), PKCE
+keeps the verifier on your server, and the return and the webhook are on the same host as Akaunting.
 
 ## Translations
 

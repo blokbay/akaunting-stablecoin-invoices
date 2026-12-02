@@ -8,11 +8,13 @@
     ></x-slot>
 
     <x-slot name="content">
+        <div class="mb-6" id="blokbay-connect" v-pre>{!! $connect_html !!}</div>
+
         <x-form.container>
             <x-form id="setting" method="PATCH" route="blokbay.settings.update">
                 <x-form.section>
                     <x-slot name="head">
-                        <x-form.section.head title="{{ trans('blokbay::general.settings.api') }}" description="{{ trans('blokbay::general.settings.api_description') }}" />
+                        <x-form.section.head title="{{ $advanced_title }}" description="{{ $advanced_note }}" />
                     </x-slot>
 
                     <x-slot name="body">

@@ -43,6 +43,10 @@ class Webhook extends Controller
             return $text('bad payload', 400);
         }
 
+        // A correctly signed event reached this site: the status panel of the settings page shows the date.
+        setting()->set('blokbay.webhook_seen', (string) time());
+        setting()->save();
+
         if ($event['type'] === 'ping') {
             return $text('pong');
         }
