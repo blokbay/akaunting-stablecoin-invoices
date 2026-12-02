@@ -1,4 +1,4 @@
-# Blokbay for Akaunting: crypto invoices in USDC and USDT
+# Blokbay Crypto Invoices – Decentralized USDT & USDC Payments for Akaunting
 
 > **Decentralized crypto payment gateway** by [Blokbay](https://blokbay.com/crypto-payment-gateway): non-custodial, each payment is settled on the blockchain and goes straight to your own wallet, never to a Blokbay wallet. The 1% fee is withheld in the same transaction.
 

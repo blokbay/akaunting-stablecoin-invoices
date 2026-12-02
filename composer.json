@@ -3,7 +3,7 @@
         "autoloader-suffix": "Blokbay"
     },
     "name": "blokbay/akaunting-blokbay",
-    "description": "Blokbay app for Akaunting: stablecoin invoices paid in USDC or USDT",
+    "description": "Decentralized Crypto Payment Gateway. Blokbay app for Akaunting: stablecoin invoices paid in USDC or USDT",
     "homepage": "https://blokbay.com",
     "keywords": [
         "akaunting",
